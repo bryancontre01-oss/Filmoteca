@@ -10,4 +10,5 @@
     <string name="button_back">Volver</string>
 
     <string name="toast_unimplemented">Funcionalidad sin implementar</string>
+    <string name="incidencia_con_filmoteca">Incidencia con Filmoteca</string>
 </resources>

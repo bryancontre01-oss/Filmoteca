@@ -20,6 +20,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.campusdigitalfp.filmoteca.ui.theme.FilmotecaTheme
 import androidx.compose.ui.res.stringResource
+import android.content.Intent
+import android.net.Uri
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,6 +40,7 @@ class MainActivity : ComponentActivity() {
 fun AboutScreen() {
     val context = LocalContext.current
     val mensajeToast = stringResource(R.string.toast_unimplemented)
+    val asuntoEmail = stringResource(R.string.incidencia_con_filmoteca)
 
     Column(
         modifier = Modifier
@@ -61,13 +65,17 @@ fun AboutScreen() {
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(onClick = {
-            showToast(context, mensajeToast)
+            abrirPaginaWeb("https://www.google.es", context)
         }) {
             Text(stringResource(R.string.button_website))
         }
 
         Button(onClick = {
-            showToast(context, mensajeToast)
+            mandarEmail(
+                context,
+                "eagullof@campusdigitalfp.es",
+                asuntoEmail
+            )
         }) {
             Text(stringResource(R.string.button_support))
         }
@@ -82,4 +90,19 @@ fun AboutScreen() {
 
 fun showToast(context: Context, message: String) {
     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+}
+
+fun abrirPaginaWeb(url: String, context: Context) {
+    val intent = Intent(Intent.ACTION_VIEW).apply {
+        data = Uri.parse(url)
+    }
+    context.startActivity(intent)
+}
+
+fun mandarEmail(context: Context, email: String, asunto: String) {
+    val intent = Intent(Intent.ACTION_SENDTO).apply {
+        data = Uri.parse("mailto:$email")
+        putExtra(Intent.EXTRA_SUBJECT, asunto)
+    }
+    context.startActivity(intent)
 }

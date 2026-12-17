@@ -9,4 +9,5 @@
     <string name="button_back">Back</string>
 
     <string name="toast_unimplemented">Functionality not implemented</string>
+    <string name="incidencia_con_filmoteca">Issue with Filmoteca</string>
 </resources>
