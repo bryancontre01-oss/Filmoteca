@@ -1,3 +1,13 @@
+
 <resources>
     <string name="app_name">Filmoteca</string>
+
+    <string name="about_author">Creada por Bryan Levi Contreras Llumiquinga</string>
+    <string name="logo_description">Logotipo de Filmoteca</string>
+
+    <string name="button_website">Ir al sitio web</string>
+    <string name="button_support">Obtener soporte</string>
+    <string name="button_back">Volver</string>
+
+    <string name="toast_unimplemented">Funcionalidad sin implementar</string>
 </resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Filmoteca</string>
+
+    <string name="about_author">Created by Bryan Levi Contreras Llumiquinga</string>
+    <string name="logo_description">Filmoteca logo</string>
+
+    <string name="button_website">Go to website</string>
+    <string name="button_support">Get support</string>
+    <string name="button_back">Back</string>
+
+    <string name="toast_unimplemented">Functionality not implemented</string>
+</resources>

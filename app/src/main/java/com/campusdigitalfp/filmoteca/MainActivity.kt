@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.campusdigitalfp.filmoteca.ui.theme.FilmotecaTheme
+import androidx.compose.ui.res.stringResource
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +36,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AboutScreen() {
     val context = LocalContext.current
+    val mensajeToast = stringResource(R.string.toast_unimplemented)
 
     Column(
         modifier = Modifier
@@ -44,7 +46,7 @@ fun AboutScreen() {
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Creada por Bryan Levi Contreras Llumiquinga",
+            text = stringResource(R.string.about_author),
             style = MaterialTheme.typography.titleLarge
         )
 
@@ -52,28 +54,28 @@ fun AboutScreen() {
 
         Image(
             painter = painterResource(id = R.drawable.filmoteca),
-            contentDescription = "Logotipo de Filmoteca",
+            contentDescription = stringResource(R.string.logo_description),
             modifier = Modifier.size(180.dp)
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(onClick = {
-            showToast(context, "Funcionalidad sin implementar")
+            showToast(context, mensajeToast)
         }) {
-            Text("Ir al sitio web")
+            Text(stringResource(R.string.button_website))
         }
 
         Button(onClick = {
-            showToast(context, "Funcionalidad sin implementar")
+            showToast(context, mensajeToast)
         }) {
-            Text("Obtener soporte")
+            Text(stringResource(R.string.button_support))
         }
 
         Button(onClick = {
-            showToast(context, "Funcionalidad sin implementar")
+            showToast(context, mensajeToast)
         }) {
-            Text("Volver")
+            Text(stringResource(R.string.button_back))
         }
     }
 }
