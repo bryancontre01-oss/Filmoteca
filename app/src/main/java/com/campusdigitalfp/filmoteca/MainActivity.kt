@@ -22,7 +22,10 @@ import com.campusdigitalfp.filmoteca.ui.theme.FilmotecaTheme
 import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import android.net.Uri
-
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,14 +33,35 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             FilmotecaTheme {
-                AboutScreen()
+                val navController = rememberNavController()
+
+                NavHost(
+                    navController = navController,
+                    startDestination = Routes.FILM_LIST
+                ) {
+                    composable(Routes.FILM_LIST) {
+                        FilmListScreen(navController)
+                    }
+
+                    composable(Routes.FILM_DATA) {
+                        FilmDataScreen(navController)
+                    }
+
+                    composable(Routes.FILM_EDIT) {
+                        FilmEditScreen(navController)
+                    }
+
+                    composable(Routes.ABOUT) {
+                        AboutScreen(navController)
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-fun AboutScreen() {
+fun AboutScreen(navController: NavController) {
     val context = LocalContext.current
     val mensajeToast = stringResource(R.string.toast_unimplemented)
     val asuntoEmail = stringResource(R.string.incidencia_con_filmoteca)
@@ -81,7 +105,7 @@ fun AboutScreen() {
         }
 
         Button(onClick = {
-            showToast(context, mensajeToast)
+            navController.popBackStack()
         }) {
             Text(stringResource(R.string.button_back))
         }
