@@ -20,7 +20,16 @@ import androidx.compose.runtime.setValue
 import android.app.Activity
 import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.padding
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilmDataScreen(navController: NavController, filmName: String) {
     var resultado by remember { mutableStateOf("") }
@@ -41,42 +50,64 @@ fun FilmDataScreen(navController: NavController, filmName: String) {
         backStackEntry?.savedStateHandle?.remove<Int>("resultado_edicion")
     }
 
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text("Datos de la película: $filmName")
-        Text(resultado)
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Button(onClick = {
-            navController.navigate(
-                "filmData/${Uri.encode("Película relacionada")}"
-            )
-        }) {
-            Text("Ver película relacionada")
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(onClick = {
-            navController.navigate(Routes.FILM_EDIT)
-        }) {
-            Text("Editar película")
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(onClick = {
-            navController.navigate(Routes.FILM_LIST) {
-                popUpTo(Routes.FILM_LIST) {
-                    inclusive = false
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = {
+                    Text("Datos de la película")
+                },
+                navigationIcon = {
+                    IconButton(onClick = {
+                        navController.popBackStack()
+                    }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Volver"
+                        )
+                    }
                 }
-                launchSingleTop = true
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text("Datos de la película: $filmName")
+            Text(resultado)
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Button(onClick = {
+                navController.navigate(
+                    "filmData/${Uri.encode("Película relacionada")}"
+                )
+            }) {
+                Text("Ver película relacionada")
             }
-        }) {
-            Text("Volver a la principal")
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(onClick = {
+                navController.navigate(Routes.FILM_EDIT)
+            }) {
+                Text("Editar película")
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(onClick = {
+                navController.navigate(Routes.FILM_LIST) {
+                    popUpTo(Routes.FILM_LIST) {
+                        inclusive = false
+                    }
+                    launchSingleTop = true
+                }
+            }) {
+                Text("Volver a la principal")
+            }
         }
     }
 }

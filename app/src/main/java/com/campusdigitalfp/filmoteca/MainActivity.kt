@@ -28,6 +28,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,73 +81,95 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(navController: NavController) {
     val context = LocalContext.current
     val mensajeToast = stringResource(R.string.toast_unimplemented)
     val asuntoEmail = stringResource(R.string.incidencia_con_filmoteca)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = stringResource(R.string.about_author),
-            style = MaterialTheme.typography.titleLarge
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Image(
-            painter = painterResource(id = R.drawable.filmoteca),
-            contentDescription = stringResource(R.string.logo_description),
-            modifier = Modifier.size(180.dp)
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Button(onClick = {
-            abrirPaginaWeb("https://www.google.es", context)
-        }) {
-            Text(stringResource(R.string.button_website))
-        }
-
-        Button(onClick = {
-            mandarEmail(
-                context,
-                "eagullof@campusdigitalfp.es",
-                asuntoEmail
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = {
+                    Text("Acerca de")
+                },
+                navigationIcon = {
+                    IconButton(onClick = {
+                        navController.popBackStack()
+                    }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Volver"
+                        )
+                    }
+                }
             )
-        }) {
-            Text(stringResource(R.string.button_support))
         }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = stringResource(R.string.about_author),
+                style = MaterialTheme.typography.titleLarge
+            )
 
-        Button(onClick = {
-            navController.popBackStack()
-        }) {
-            Text(stringResource(R.string.button_back))
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Image(
+                painter = painterResource(id = R.drawable.filmoteca),
+                contentDescription = stringResource(R.string.logo_description),
+                modifier = Modifier.size(180.dp)
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Button(onClick = {
+                abrirPaginaWeb("https://www.google.es", context)
+            }) {
+                Text(stringResource(R.string.button_website))
+            }
+
+            Button(onClick = {
+                mandarEmail(
+                    context,
+                    "eagullof@campusdigitalfp.es",
+                    asuntoEmail
+                )
+            }) {
+                Text(stringResource(R.string.button_support))
+            }
+
+            Button(onClick = {
+                navController.popBackStack()
+            }) {
+                Text(stringResource(R.string.button_back))
+            }
         }
     }
 }
 
-fun showToast(context: Context, message: String) {
-    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-}
-
-fun abrirPaginaWeb(url: String, context: Context) {
-    val intent = Intent(Intent.ACTION_VIEW).apply {
-        data = Uri.parse(url)
+    fun showToast(context: Context, message: String) {
+        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
     }
-    context.startActivity(intent)
-}
 
-fun mandarEmail(context: Context, email: String, asunto: String) {
-    val intent = Intent(Intent.ACTION_SENDTO).apply {
-        data = Uri.parse("mailto:$email")
-        putExtra(Intent.EXTRA_SUBJECT, asunto)
+    fun abrirPaginaWeb(url: String, context: Context) {
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            data = Uri.parse(url)
+        }
+        context.startActivity(intent)
     }
-    context.startActivity(intent)
-}
+
+    fun mandarEmail(context: Context, email: String, asunto: String) {
+        val intent = Intent(Intent.ACTION_SENDTO).apply {
+            data = Uri.parse("mailto:$email")
+            putExtra(Intent.EXTRA_SUBJECT, asunto)
+        }
+        context.startActivity(intent)
+    }
