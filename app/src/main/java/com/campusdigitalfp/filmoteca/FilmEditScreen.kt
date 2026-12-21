@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import android.app.Activity
 
 @Composable
 fun FilmEditScreen(navController: NavController) {
@@ -25,6 +26,10 @@ fun FilmEditScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(onClick = {
+            navController.previousBackStackEntry
+                ?.savedStateHandle
+                ?.set("resultado_edicion", Activity.RESULT_OK)
+
             navController.popBackStack()
         }) {
             Text("Guardar")
@@ -33,6 +38,10 @@ fun FilmEditScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(onClick = {
+            navController.previousBackStackEntry
+                ?.savedStateHandle
+                ?.set("resultado_edicion", Activity.RESULT_CANCELED)
+
             navController.popBackStack()
         }) {
             Text("Cancelar")

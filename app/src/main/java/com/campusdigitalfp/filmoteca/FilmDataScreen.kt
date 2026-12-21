@@ -13,15 +13,41 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import android.app.Activity
+import androidx.compose.runtime.LaunchedEffect
+import androidx.navigation.compose.currentBackStackEntryAsState
 
 @Composable
 fun FilmDataScreen(navController: NavController, filmName: String) {
+    var resultado by remember { mutableStateOf("") }
+
+    val backStackEntry by navController.currentBackStackEntryAsState()
+
+    LaunchedEffect(backStackEntry) {
+        val codigoResultado = backStackEntry
+            ?.savedStateHandle
+            ?.get<Int>("resultado_edicion")
+
+        if (codigoResultado == Activity.RESULT_OK) {
+            resultado = "La película ha sido modificada."
+        } else if (codigoResultado == Activity.RESULT_CANCELED) {
+            resultado = "Se han descartado los cambios."
+        }
+
+        backStackEntry?.savedStateHandle?.remove<Int>("resultado_edicion")
+    }
+
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Text("Datos de la película: $filmName")
+        Text(resultado)
 
         Spacer(modifier = Modifier.height(24.dp))
 
