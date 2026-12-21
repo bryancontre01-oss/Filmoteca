@@ -1,6 +1,8 @@
 
 package com.campusdigitalfp.filmoteca
 
+import android.net.Uri
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,10 +22,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,7 +47,7 @@ fun FilmListScreen(navController: NavController) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp)
+                .padding(12.dp)
         ) {
             items(FilmDataSource.films) { film ->
 
@@ -53,17 +56,17 @@ fun FilmListScreen(navController: NavController) {
                         .fillMaxWidth()
                         .clickable {
                             navController.navigate(
-                                "filmData/${android.net.Uri.encode(film.title ?: "")}"
+                                "filmData/${Uri.encode(film.title ?: "")}"
                             )
                         }
-                        .padding(8.dp),
+                        .padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
 
                     Image(
                         painter = painterResource(id = film.imageResId),
                         contentDescription = film.title,
-                        modifier = Modifier.size(100.dp, 140.dp),
+                        modifier = Modifier.size(70.dp, 90.dp),
                         contentScale = ContentScale.Fit
                     )
 
@@ -71,10 +74,18 @@ fun FilmListScreen(navController: NavController) {
                         modifier = Modifier.padding(start = 16.dp),
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Text(text = film.title ?: "<Sin título>")
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(text = film.director ?: "")
-                        Text(text = film.year.toString())
+                        Text(
+                            text = film.title ?: "<Sin título>",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Spacer(modifier = Modifier.height(2.dp))
+
+                        Text(
+                            text = film.director ?: "",
+                            fontSize = 14.sp
+                        )
                     }
                 }
             }
