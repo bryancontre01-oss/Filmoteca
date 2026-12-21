@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import android.net.Uri
 
 @Composable
 fun FilmListScreen(navController: NavController) {
@@ -21,7 +22,9 @@ fun FilmListScreen(navController: NavController) {
         verticalArrangement = Arrangement.Center
     ) {
         Button(onClick = {
-            navController.navigate(Routes.FILM_DATA)
+            navController.navigate(
+                "filmData/${Uri.encode("Película A")}"
+            )
         }) {
             Text("Ver película A")
         }
@@ -29,7 +32,9 @@ fun FilmListScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(onClick = {
-            navController.navigate(Routes.FILM_DATA)
+            navController.navigate(
+                "filmData/${Uri.encode("Película B")}"
+            )
         }) {
             Text("Ver película B")
         }

@@ -12,24 +12,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import android.net.Uri
 
 @Composable
-fun FilmDataScreen(navController: NavController) {
+fun FilmDataScreen(navController: NavController, filmName: String) {
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("Datos de la película")
+        Text("Datos de la película: $filmName")
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(onClick = {
-            navController.navigate(Routes.FILM_DATA)
+            navController.navigate(
+                "filmData/${Uri.encode("Película relacionada")}"
+            )
         }) {
             Text("Ver película relacionada")
         }
-
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(onClick = {

@@ -26,6 +26,8 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,8 +45,20 @@ class MainActivity : ComponentActivity() {
                         FilmListScreen(navController)
                     }
 
-                    composable(Routes.FILM_DATA) {
-                        FilmDataScreen(navController)
+                    composable(
+                        route = Routes.FILM_DATA_WITH_ARGUMENT,
+                        arguments = listOf(
+                            navArgument("filmName") {
+                                type = NavType.StringType
+                            }
+                        )
+                    ) { backStackEntry ->
+                        val filmName = backStackEntry.arguments?.getString("filmName") ?: ""
+
+                        FilmDataScreen(
+                            navController = navController,
+                            filmName = filmName
+                        )
                     }
 
                     composable(Routes.FILM_EDIT) {
