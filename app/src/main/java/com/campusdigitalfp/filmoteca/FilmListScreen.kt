@@ -28,16 +28,68 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilmListScreen(navController: NavController) {
+    var menuExpanded by remember { mutableStateOf(false) }
+
+    var refreshKey by remember { mutableIntStateOf(0) }
+
+    val films = remember(refreshKey) {
+        FilmDataSource.films.toList()
+    }
 
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
                     Text("Filmoteca")
+                },
+                actions = {
+                    IconButton(onClick = {
+                        menuExpanded = true
+                    }) {
+                        Icon(
+                            imageVector = Icons.Filled.MoreVert,
+                            contentDescription = "Opciones"
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = menuExpanded,
+                        onDismissRequest = {
+                            menuExpanded = false
+                        }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("Añadir película") },
+                            onClick = {
+                                FilmDataSource.addDefaultFilm()
+                                refreshKey++
+                                menuExpanded = false
+                            }
+                        )
+
+                        DropdownMenuItem(
+                            text = { Text("Acerca de") },
+                            onClick = {
+                                menuExpanded = false
+                                navController.navigate(Routes.ABOUT)
+                            }
+                        )
+                    }
                 }
             )
         }
@@ -49,7 +101,7 @@ fun FilmListScreen(navController: NavController) {
                 .padding(innerPadding)
                 .padding(12.dp)
         ) {
-            items(FilmDataSource.films) { film ->
+            items(films) { film ->
 
                 Row(
                     modifier = Modifier

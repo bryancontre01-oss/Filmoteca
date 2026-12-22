@@ -4,6 +4,21 @@ object FilmDataSource {
 
     val films: MutableList<Film> = mutableListOf()
 
+    fun addDefaultFilm() {
+        val film = Film()
+        film.id = films.size
+        film.title = "Nueva película"
+        film.director = "Director desconocido"
+        film.imageResId = R.drawable.regreso_al_futuro
+        film.year = 2025
+        film.genre = Film.GENRE_SCIFI
+        film.format = Film.FORMAT_DIGITAL
+        film.imdbUrl = ""
+        film.comments = "Película añadida desde el menú."
+
+        films.add(film)
+    }
+
     init {
         // Primera película: Harry Potter
         val f1 = Film()
