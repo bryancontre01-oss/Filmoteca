@@ -20,6 +20,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.foundation.clickable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,14 +65,21 @@ fun FilmDataScreen(navController: NavController, filmId: Int) {
                     Text("Datos de la película")
                 },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        navController.popBackStack()
-                    }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Volver"
-                        )
-                    }
+                    Image(
+                        painter = painterResource(R.drawable.filmoteca),
+                        contentDescription = "Inicio",
+                        modifier = Modifier
+                            .padding(start = 8.dp)
+                            .size(40.dp)
+                            .clickable {
+                                navController.navigate(Routes.FILM_LIST) {
+                                    popUpTo(Routes.FILM_LIST) {
+                                        inclusive = false
+                                    }
+                                    launchSingleTop = true
+                                }
+                            }
+                    )
                 }
             )
         }

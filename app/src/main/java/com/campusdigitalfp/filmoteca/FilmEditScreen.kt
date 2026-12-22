@@ -16,6 +16,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.compose.foundation.clickable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,18 +50,21 @@ fun FilmEditScreen(navController: NavController, filmId: Int) {
             CenterAlignedTopAppBar(
                 title = { Text("Editar película") },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        navController.previousBackStackEntry
-                            ?.savedStateHandle
-                            ?.set("resultado_edicion", Activity.RESULT_CANCELED)
-
-                        navController.popBackStack()
-                    }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Volver"
-                        )
-                    }
+                    Image(
+                        painter = painterResource(R.drawable.filmoteca),
+                        contentDescription = "Inicio",
+                        modifier = Modifier
+                            .padding(start = 8.dp)
+                            .size(40.dp)
+                            .clickable {
+                                navController.navigate(Routes.FILM_LIST) {
+                                    popUpTo(Routes.FILM_LIST) {
+                                        inclusive = false
+                                    }
+                                    launchSingleTop = true
+                                }
+                            }
+                    )
                 }
             )
         }
