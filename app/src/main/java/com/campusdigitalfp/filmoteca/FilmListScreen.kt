@@ -56,7 +56,7 @@ fun FilmListScreen(navController: NavController) {
                         .fillMaxWidth()
                         .clickable {
                             navController.navigate(
-                                "filmData/${Uri.encode(film.title ?: "")}"
+                                "filmData/${film.id}"
                             )
                         }
                         .padding(vertical = 10.dp),

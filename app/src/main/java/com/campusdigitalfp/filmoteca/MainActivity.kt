@@ -55,21 +55,35 @@ class MainActivity : ComponentActivity() {
                     composable(
                         route = Routes.FILM_DATA_WITH_ARGUMENT,
                         arguments = listOf(
-                            navArgument("filmName") {
-                                type = NavType.StringType
+                            navArgument("filmId") {
+                                type = NavType.IntType
                             }
                         )
                     ) { backStackEntry ->
-                        val filmName = backStackEntry.arguments?.getString("filmName") ?: ""
+
+                        val filmId = backStackEntry.arguments?.getInt("filmId") ?: 0
 
                         FilmDataScreen(
                             navController = navController,
-                            filmName = filmName
+                            filmId = filmId
                         )
                     }
 
-                    composable(Routes.FILM_EDIT) {
-                        FilmEditScreen(navController)
+                    composable(
+                        route = Routes.FILM_EDIT_WITH_ARGUMENT,
+                        arguments = listOf(
+                            navArgument("filmId") {
+                                type = NavType.IntType
+                            }
+                        )
+                    ) { backStackEntry ->
+
+                        val filmId = backStackEntry.arguments?.getInt("filmId") ?: 0
+
+                        FilmEditScreen(
+                            navController = navController,
+                            filmId = filmId
+                        )
                     }
 
                     composable(Routes.ABOUT) {

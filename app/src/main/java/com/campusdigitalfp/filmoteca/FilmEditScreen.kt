@@ -19,13 +19,16 @@ import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FilmEditScreen(navController: NavController) {
+fun FilmEditScreen(navController: NavController, filmId: Int) {
 
-    var titulo by remember { mutableStateOf("Proyecto Salvación") }
-    var director by remember { mutableStateOf("Phil Lord y Christopher Miller") }
-    var anyo by remember { mutableStateOf("2026") }
-    var url by remember { mutableStateOf("https://www.imdb.com/title/tt12042730/") }
-    var comentarios by remember { mutableStateOf("Película seleccionada para la práctica.") }
+    val film = FilmDataSource.films.getOrNull(filmId) ?: return
+
+    var titulo by remember(filmId) { mutableStateOf(film.title ?: "") }
+    var director by remember(filmId) { mutableStateOf(film.director ?: "") }
+    var anyo by remember(filmId) { mutableStateOf(film.year.toString()) }
+    var url by remember(filmId) { mutableStateOf(film.imdbUrl ?: "") }
+    var comentarios by remember(filmId) { mutableStateOf(film.comments ?: "") }
+    var imagen by remember(filmId) { mutableIntStateOf(film.imageResId) }
 
     var expandedGenero by remember { mutableStateOf(false) }
     var expandedFormato by remember { mutableStateOf(false) }
@@ -38,8 +41,8 @@ fun FilmEditScreen(navController: NavController) {
     val formatoList = context.resources
         .getStringArray(R.array.formato_list).toList()
 
-    var genero by remember { mutableIntStateOf(4) }
-    var formato by remember { mutableIntStateOf(2) }
+    var genero by remember(filmId) { mutableIntStateOf(film.genre) }
+    var formato by remember(filmId) { mutableIntStateOf(film.format) }
 
     Scaffold(
         topBar = {
@@ -78,8 +81,8 @@ fun FilmEditScreen(navController: NavController) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Image(
-                    painter = painterResource(R.drawable.proyecto_salvacion),
-                    contentDescription = "Cartel de Proyecto Salvación",
+                    painter = painterResource(imagen),
+                    contentDescription = "Cartel de $titulo",
                     modifier = Modifier
                         .weight(1f)
                         .height(150.dp),
@@ -212,6 +215,16 @@ fun FilmEditScreen(navController: NavController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(onClick = {
+
+                film.title = titulo
+                film.director = director
+                film.year = anyo.toIntOrNull() ?: film.year
+                film.imdbUrl = url
+                film.imageResId = imagen
+                film.comments = comentarios
+                film.genre = genero
+                film.format = formato
+
                 navController.previousBackStackEntry
                     ?.savedStateHandle
                     ?.set("resultado_edicion", Activity.RESULT_OK)

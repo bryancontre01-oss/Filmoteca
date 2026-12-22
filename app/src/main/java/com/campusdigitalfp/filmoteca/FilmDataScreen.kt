@@ -5,47 +5,43 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FilmDataScreen(navController: NavController, filmName: String) {
+fun FilmDataScreen(navController: NavController, filmId: Int) {
+
+    val film = FilmDataSource.films.getOrNull(filmId)
+    val context = LocalContext.current
+
+    if (film == null) {
+        Text("Película no encontrada")
+        return
+    }
+
+    val generoList = context.resources
+        .getStringArray(R.array.genero_list).toList()
+
+    val formatoList = context.resources
+        .getStringArray(R.array.formato_list).toList()
 
     var resultado by remember { mutableStateOf("") }
 
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val context = LocalContext.current
 
     LaunchedEffect(backStackEntry) {
         val codigoResultado = backStackEntry
@@ -87,13 +83,12 @@ fun FilmDataScreen(navController: NavController, filmName: String) {
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Top
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
             Image(
-                painter = painterResource(id = R.drawable.proyecto_salvacion),
-                contentDescription = "Cartel de Proyecto Salvación",
+                painter = painterResource(id = film.imageResId),
+                contentDescription = film.title,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(280.dp),
@@ -102,26 +97,22 @@ fun FilmDataScreen(navController: NavController, filmName: String) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text("Nombre: Proyecto Salvación")
-
-            Text("Director: Phil Lord y Christopher Miller")
-
-            Text("Año de estreno: 2026")
-
-            Text("Género: Ciencia ficción")
-
-            Text("Formato: Digital")
+            Text("Nombre: ${film.title ?: ""}")
+            Text("Director: ${film.director ?: ""}")
+            Text("Año de estreno: ${film.year}")
+            Text("Género: ${generoList.getOrNull(film.genre) ?: ""}")
+            Text("Formato: ${formatoList.getOrNull(film.format) ?: ""}")
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Text("Notas: Película seleccionada para la práctica.")
+            Text("Notas: ${film.comments ?: ""}")
 
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(onClick = {
                 val intent = Intent(
                     Intent.ACTION_VIEW,
-                    Uri.parse("https://www.imdb.com/title/tt12042730/")
+                    Uri.parse(film.imdbUrl ?: "")
                 )
                 context.startActivity(intent)
             }) {
@@ -136,7 +127,7 @@ fun FilmDataScreen(navController: NavController, filmName: String) {
             }
 
             Button(onClick = {
-                navController.navigate(Routes.FILM_EDIT)
+                navController.navigate("filmEdit/${film.id}")
             }) {
                 Text("Editar película")
             }
