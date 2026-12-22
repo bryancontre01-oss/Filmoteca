@@ -19,6 +19,14 @@ object FilmDataSource {
         films.add(film)
     }
 
+    fun deleteFilms(selectedFilms: List<Film>) {
+        films.removeAll(selectedFilms)
+
+        films.forEachIndexed { index, film ->
+            film.id = index
+        }
+    }
+
     init {
         // Primera película: Harry Potter
         val f1 = Film()

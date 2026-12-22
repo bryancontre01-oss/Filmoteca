@@ -39,6 +39,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.Checkbox
+import androidx.compose.runtime.mutableStateListOf
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,6 +55,9 @@ fun FilmListScreen(navController: NavController) {
         FilmDataSource.films.toList()
     }
 
+    var selectionMode by remember { mutableStateOf(false) }
+    val selectedFilms = remember { mutableStateListOf<Film>() }
+
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -58,6 +65,21 @@ fun FilmListScreen(navController: NavController) {
                     Text("Filmoteca")
                 },
                 actions = {
+                    if (selectionMode) {
+                        IconButton(
+                            onClick = {
+                                FilmDataSource.deleteFilms(selectedFilms.toList())
+                                selectedFilms.clear()
+                                selectionMode = false
+                                refreshKey++
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Delete,
+                                contentDescription = "Borrar películas"
+                            )
+                        }
+                    }
                     IconButton(onClick = {
                         menuExpanded = true
                     }) {
@@ -106,14 +128,49 @@ fun FilmListScreen(navController: NavController) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable {
-                            navController.navigate(
-                                "filmData/${film.id}"
-                            )
-                        }
+                        .combinedClickable(
+                            onClick = {
+                                if (selectionMode) {
+                                    if (selectedFilms.contains(film)) {
+                                        selectedFilms.remove(film)
+                                    } else {
+                                        selectedFilms.add(film)
+                                    }
+
+                                    if (selectedFilms.isEmpty()) {
+                                        selectionMode = false
+                                    }
+                                } else {
+                                    navController.navigate("filmData/${film.id}")
+                                }
+                            },
+                            onLongClick = {
+                                selectionMode = true
+
+                                if (!selectedFilms.contains(film)) {
+                                    selectedFilms.add(film)
+                                }
+                            }
+                        )
                         .padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    if (selectionMode) {
+                        Checkbox(
+                            checked = selectedFilms.contains(film),
+                            onCheckedChange = { checked ->
+                                if (checked) {
+                                    selectedFilms.add(film)
+                                } else {
+                                    selectedFilms.remove(film)
+                                }
+
+                                if (selectedFilms.isEmpty()) {
+                                    selectionMode = false
+                                }
+                            }
+                        )
+                    }
 
                     Image(
                         painter = painterResource(id = film.imageResId),
