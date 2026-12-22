@@ -17,11 +17,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.compose.foundation.clickable
+import android.util.Log
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilmEditScreen(navController: NavController, filmId: Int) {
-
+    val TAG = "FilmEditScreen"
     val film = FilmDataSource.films.getOrNull(filmId) ?: return
 
     var titulo by remember(filmId) { mutableStateOf(film.title ?: "") }
@@ -228,6 +229,7 @@ fun FilmEditScreen(navController: NavController, filmId: Int) {
                 film.comments = comentarios
                 film.genre = genero
                 film.format = formato
+                Log.i(TAG, "Se han guardado los cambios de la película: $titulo")
 
                 navController.previousBackStackEntry
                     ?.savedStateHandle
@@ -241,6 +243,7 @@ fun FilmEditScreen(navController: NavController, filmId: Int) {
             Spacer(modifier = Modifier.height(8.dp))
 
             Button(onClick = {
+                Log.i(TAG, "Se han descartado los cambios de la película: $titulo")
                 navController.previousBackStackEntry
                     ?.savedStateHandle
                     ?.set("resultado_edicion", Activity.RESULT_CANCELED)
